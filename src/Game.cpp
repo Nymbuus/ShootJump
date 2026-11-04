@@ -6,7 +6,8 @@ Game::Game()
 	: player(InitWindowWidth, InitWindowHeight),
 	  windowWidth{InitWindowWidth},
 	  windowHeight{InitWindowHeight},
-	  spike{{100.0f, 100.0f}, Direction::West}
+	  titleWidthOffset{100.0f},
+	  titleHeightDivisionOffset{100.0f}
 {
 	InitWindow(InitWindowWidth, InitWindowHeight, "Platformer");
 
@@ -17,8 +18,10 @@ Game::Game()
 
 	SetTargetFPS(InitFPS);
 	ToggleFullscreen();
+	ToggleFullscreen();
 	createWalls();
 	createPlatforms();
+	createSpikes();
 	run();
 }
 
@@ -106,19 +109,66 @@ void Game::update(float deltaTime) {
 		}
 	}
 
+	CheckPlayerSpikeCollsion(previousPlayerCollision, playerCollision);
+}
+
+void Game::CheckPlayerSpikeCollsion(Rectangle previousPlayerCollision, Rectangle playerCollision)
+{
 	// First check if the player collision rectangle is in the spike triangle.
 	// Probably have to go through all the lines and point in both player collision rectangle and the spike triangle.
 	// This bit is far from finished.
-	if (CheckCollisionPointLine({ playerCollision.x, playerCollision.y }, spike.getPosition(1), spike.getPosition(2), 5))
-	{
+	Vector2 collisionPoint{};
 
+	Vector2 playerUpperLeft = { playerCollision.x, playerCollision.y };
+	Vector2 playerLowerLeft = { playerCollision.x, playerCollision.y + playerCollision.height };
+	Vector2 playerUpperRight = { playerCollision.x + playerCollision.width, playerCollision.y };
+	Vector2 playerLowerRight = { playerCollision.x + playerCollision.width, playerCollision.y + playerCollision.height };
+
+	if (!spikes.empty())
+	{
+		for (int i = 1; i < 4; i++)
+		{
+			for (int j = 0; j < spikes.size(); j++)
+			{
+				int temp = (i % 3) + 1;
+				if (CheckCollisionLines(
+					playerUpperLeft, playerLowerLeft,
+					spikes[j].getPosition(i), spikes[j].getPosition((i % 3) + 1),
+					&collisionPoint))
+				{
+					// Kill player.
+				}
+				else if (CheckCollisionLines(
+					playerLowerLeft, playerLowerRight,
+					spikes[j].getPosition(i), spikes[j].getPosition((i % 3) + 1),
+					&collisionPoint))
+				{
+					// Kill player
+				}
+				else if (CheckCollisionLines(
+					playerLowerRight, playerUpperRight,
+					spikes[j].getPosition(i), spikes[j].getPosition((i % 3) + 1),
+					&collisionPoint))
+				{
+					// Kill player
+				}
+				else if (CheckCollisionLines(
+					playerUpperRight, playerUpperLeft,
+					spikes[j].getPosition(i), spikes[j].getPosition((i % 3) + 1),
+					&collisionPoint))
+				{
+					// Kill player
+				}
+			}
+		}
 	}
 }
 
 void Game::draw() {
 	BeginDrawing();
 	ClearBackground(RAYWHITE);
-	DrawText("Platformer", 300, 10, 30, BLACK);
+	int textCenter = MeasureText(titleText, titleSize)/2.0f;
+	DrawText(titleText, (GetScreenWidth()/2.0f)-textCenter, GetScreenHeight()/titleHeightDivisionOffset, 30, BLACK);
 
 	BeginMode2D(camera);
 
@@ -129,7 +179,7 @@ void Game::draw() {
 			platforms.at(i).draw();
 	}
 
-	spike.draw();
+	spikes[0].draw();
 
 	EndMode2D();
 	EndDrawing();
@@ -156,7 +206,8 @@ void Game::createPlatforms() {
 }
 
 void Game::createSpikes() {
-
+	Spike spike({ 200.0f, 990.0f }, Direction::West);
+	spikes.push_back(spike);
 }
 
 void Game::checkPlatformCollision(

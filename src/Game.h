@@ -17,8 +17,6 @@ private:
 	Player player;
 	Camera2D camera{};
 
-	Spike spike;
-
 	static constexpr int InitWindowWidth = 1920;
 	static constexpr int InitWindowHeight = 1080;
 	static constexpr int InitFPS = 60;
@@ -26,10 +24,16 @@ private:
 
 	int windowWidth;
 	int windowHeight;
+	float titleWidthOffset;
+	float titleHeightDivisionOffset;
+	int titleSize;
+	const char* titleText = "ShootJump";
 
 	std::vector<Platform> platforms;
 	bool touchingGround = false;
 	float CollisionOffset = 5.0f;
+
+	std::vector<Spike> spikes;
 
 	void processInput(float deltaTime);
 	void update(float deltaTime);
@@ -39,6 +43,10 @@ private:
 	void createPlatforms();
 	void createSpikes();
 
+	void CheckPlayerSpikeCollsion(
+		Rectangle previousPlayerCollsion,
+		Rectangle playerCollision
+	);
 	void checkPlatformCollision(
 		Rectangle playerCollision,
 		Rectangle previousPlayerCollision,
