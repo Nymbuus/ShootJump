@@ -17,6 +17,6 @@ private:
 	Vector2 position;
 	Vector2 velocity;
 
-	static constexpr float MaxVelocity = 90.0f;
+	static constexpr float MaxVelocity = 450.0f;
 	static constexpr float Radius = 8.0f;
 };

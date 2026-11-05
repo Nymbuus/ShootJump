@@ -27,6 +27,7 @@ public:
 	void setPosition(Vector2 pos);
 
 private:
+	Vector2 initPos;
 	Vector2 centerPosition;
 	Vector2 velocity;
 	float width;
@@ -34,13 +35,12 @@ private:
 	Gun gun;
 
 	static constexpr Vector2 InitVel = { 0.0f, 0.0f };
-	static constexpr Vector2 InitPos = { 100.0f, 480.0f };
-	static constexpr float JumpStrength = -1000.0f;
-	static constexpr float RecoilStrength = -1000.0f;
+	static constexpr float JumpStrength = -850.0f;
+	static constexpr float RecoilStrength = -850.0f;
 
 	static constexpr float GroundXAcceleration = 3300.0f;
 	static constexpr float GroundXDeacceleration = 2000.0f;
-	static constexpr float AirXAcceleration = 1800.0f;
+	static constexpr float AirXAcceleration = 2000.0f;
 	static constexpr float AirXDeacceleration = 500.0f;
 
 	static constexpr float MaxVelocityX = 500.0f;

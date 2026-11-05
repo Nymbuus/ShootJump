@@ -207,9 +207,16 @@ void Game::createWalls() {
 void Game::createPlatforms() {
 	Platform floor({ 0.0f, windowHeight - 50.0f }, windowWidth, 50.0f, GREEN);
 	platforms.emplace_back(floor);
+
+	Platform p({ 30.0f, 800.0f }, 1600.0f, 30.0f, RED);
+	platforms.emplace_back(p);
 }
 
 void Game::createSpikes() {
+	Spike s({ 200.0f, windowHeight - 50.0f }, Direction::North);
+	spikes.emplace_back(s);
+	Spike s1({ 260.0f, windowHeight - 80.0f }, Direction::North);
+	spikes.emplace_back(s1);
 }
 
 void Game::checkPlatformCollision(

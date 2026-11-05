@@ -1,12 +1,13 @@
 #include "Player.h"
 
 Player::Player(int windowWidth, int windowHeight)
-	: centerPosition{windowWidth / 19.2f, windowHeight / 10.8f},
+	: initPos{ windowWidth / 19.2f, windowHeight / 1.08f },
 	  velocity{InitVel},
 	  width{Radius*2},
 	  height{Radius*2},
 	  gun{centerPosition, Radius}
 {
+	centerPosition = initPos;
 }
 
 void Player::update(float deltaTime, Vector2 mouseWorldPos) {
@@ -39,11 +40,6 @@ void Player::update(float deltaTime, Vector2 mouseWorldPos) {
 void Player::draw() {
 	DrawCircle(centerPosition.x, centerPosition.y, Radius, BLUE);
 	gun.draw(centerPosition, Radius);
-}
-
-void Player::reset() {
-	centerPosition = InitPos;
-	velocity = InitVel;
 }
 
 void Player::jump() {
@@ -126,8 +122,8 @@ void Player::fireGun()
 
 void Player::respawn()
 {
-	velocity = { 0.0f, 0.0f };
-	centerPosition = { 200.0f, 1000.0f };
+	velocity = InitVel;
+	centerPosition = initPos;
 }
 
 Gun& Player::getPlayerGun()
