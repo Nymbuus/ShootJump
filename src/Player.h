@@ -18,10 +18,13 @@ public:
 	void hitVertical(float stayPosY);
 	void hitWall(float StayPosX);
 	void fireGun();
+	void respawn();
 
 	Vector2 getCenterPos() const;
 	Rectangle getCollisionRect() const;
 	Gun& getPlayerGun();
+
+	void setPosition(Vector2 pos);
 
 private:
 	Vector2 centerPosition;
@@ -41,6 +44,7 @@ private:
 	static constexpr float AirXDeacceleration = 500.0f;
 
 	static constexpr float MaxVelocityX = 500.0f;
+	static constexpr float MaxVelocityY = 1450.0f;
 	static constexpr float Radius = 25.0f;
 	static constexpr float Gravity = 3300.0f;
 };

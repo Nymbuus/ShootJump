@@ -11,6 +11,16 @@ Player::Player(int windowWidth, int windowHeight)
 
 void Player::update(float deltaTime, Vector2 mouseWorldPos) {
 	velocity.y += Gravity * deltaTime;
+
+	if (velocity.y > MaxVelocityY)
+	{
+		velocity.y = MaxVelocityY;
+	}
+	else if (velocity.y < -MaxVelocityY)
+	{
+		velocity.y = -MaxVelocityY;
+	}
+
 	centerPosition.y += velocity.y * deltaTime;
 
 	if (velocity.x > MaxVelocityX)
@@ -114,7 +124,18 @@ void Player::fireGun()
 	velocity.y = gunRotationCoordinates.y * RecoilStrength;
 }
 
+void Player::respawn()
+{
+	velocity = { 0.0f, 0.0f };
+	centerPosition = { 200.0f, 1000.0f };
+}
+
 Gun& Player::getPlayerGun()
 {
 	return gun;
+}
+
+void Player::setPosition(Vector2 pos)
+{
+	centerPosition = pos;
 }

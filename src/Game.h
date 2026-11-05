@@ -24,7 +24,6 @@ private:
 
 	int windowWidth;
 	int windowHeight;
-	float titleWidthOffset;
 	float titleHeightDivisionOffset;
 	int titleSize;
 	const char* titleText = "ShootJump";
@@ -43,8 +42,7 @@ private:
 	void createPlatforms();
 	void createSpikes();
 
-	void CheckPlayerSpikeCollsion(
-		Rectangle previousPlayerCollsion,
+	void CheckPlayerSpikeCollision(
 		Rectangle playerCollision
 	);
 	void checkPlatformCollision(
