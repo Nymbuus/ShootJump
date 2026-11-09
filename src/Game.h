@@ -1,6 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include "Platform.h"
+#include "MovingPlatform.h"
 #include "Spike.h"
 #include "Player.h"
 #include "Gun.h"
@@ -29,6 +30,7 @@ private:
 	const char* titleText = "ShootJump";
 
 	std::vector<Platform> platforms;
+	std::vector<MovingPlatform> movingPlatforms;
 	bool touchingGround = false;
 	float CollisionOffset = 5.0f;
 
@@ -40,13 +42,17 @@ private:
 
 	void createWalls();
 	void createPlatforms();
+	void createMovingPlatforms();
 	void createSpikes();
 
-	void CheckPlayerSpikeCollision(
-		Rectangle playerCollision
-	);
+	void checkPlayerSpikeCollision();
 	void checkPlatformCollision(
 		Rectangle playerCollision,
 		Rectangle previousPlayerCollision,
 		Rectangle platformCollision);
+	void checkPlatformCollision(
+		Rectangle playerCollision,
+		Rectangle previousPlayerCollision,
+		Rectangle platformCollision,
+		Rectangle previousPlatformCollision);
 };

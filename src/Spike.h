@@ -23,8 +23,8 @@ private:
 	Vector2 position2{};
 	Vector2 position3{};
 
-	float Width = 60.0f;
-	float Height = 80.0f;
+	float Width = 50.0f;
+	float Height = 70.0f;
 
 	void setPositions(Vector2 spikePos, Direction spikePointDirection);
 	void getCollision();

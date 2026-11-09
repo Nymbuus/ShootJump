@@ -21,7 +21,8 @@ public:
 	void respawn();
 
 	Vector2 getCenterPos() const;
-	Rectangle getCollisionRect() const;
+	Rectangle getCollisionRec() const;
+	Circle getCollsionCircle() const;
 	Gun& getPlayerGun();
 
 	void setPosition(Vector2 pos);

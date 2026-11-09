@@ -7,7 +7,8 @@ Gun::Gun(Vector2 playerCenterPosition, float playerRadius)
 	  playerRadius{playerRadius},
 	  rotation{InitRotation},
 	  deltaX{0.0f},
-	  deltaY{0.0f}
+	  deltaY{0.0f},
+	  ammo{magSize}
 {
 }
 
@@ -45,6 +46,8 @@ void Gun::draw(Vector2 playerCenterPosition, float playerRadius)
 
 Vector2 Gun::fireBullet(Vector2 playerCenterPosition)
 {
+	ammo--;
+
 	Vector2 coordinatePercentage = { 0.0f, 0.0f };
 	coordinatePercentage.x = cosf(rotation * (std::numbers::pi_v<float> / 180.0f));
 	coordinatePercentage.y = sinf(rotation * (std::numbers::pi_v<float> / 180.0f));
@@ -73,4 +76,14 @@ void Gun::deleteBullet()
 float Gun::getRotation()
 {
 	return rotation;
+}
+
+int Gun::getAmmo()
+{
+	return ammo;
+}
+
+void Gun::reload()
+{
+	ammo = magSize;
 }

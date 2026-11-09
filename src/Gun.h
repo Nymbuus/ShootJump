@@ -15,6 +15,8 @@ public:
 	std::vector<Bullet>& getBullets();
 	void deleteBullet();
 	float getRotation();
+	int getAmmo();
+	void reload();
 
 private:
 	Vector2 position;
@@ -24,8 +26,10 @@ private:
 	float deltaX;
 	float deltaY;
 	float playerRadius;
+	int ammo;
 
 	static constexpr float InitRotation = 0.0f;
 	static constexpr float Width = 15.0f;
 	static constexpr float Height = 10.0f;
+	static constexpr int magSize = 2;
 };

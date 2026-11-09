@@ -2,7 +2,6 @@
 
 Platform::Platform(Vector2 position, float width, float height, Color color)
 	: position(position),
-	  playerHitLeft{false},
 	  width{width},
 	  height{height},
 	  color{color}

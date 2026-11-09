@@ -11,11 +11,11 @@ public:
 	Rectangle getCollisionRect() const;
 
 private:
-	Vector2 position;
-
-	bool playerHitLeft;
 
 	float width;
 	float height;
 	Color color;
+
+protected:
+	Vector2 position;
 };

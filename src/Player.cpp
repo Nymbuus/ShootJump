@@ -103,12 +103,20 @@ Vector2 Player::getCenterPos() const {
 	return centerPosition;
 }
 
-Rectangle Player::getCollisionRect() const{
+Rectangle Player::getCollisionRec() const{
 	return Rectangle(
 		centerPosition.x - Radius,
 		centerPosition.y - Radius,
 		width,
 		height
+	);
+}
+
+Circle Player::getCollsionCircle() const {
+	// Multiplying Radius with 0.9f to have a more forgiving collision with spikes.
+	return Circle(
+		centerPosition,
+		Radius * 0.85f
 	);
 }
 
