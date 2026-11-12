@@ -282,53 +282,82 @@ void Game::checkPlatformCollision(
 	Rectangle playerCollision,
 	Rectangle previousPlayerCollision,
 	Rectangle platformCollision,
-	Rectangle previousPlatformCollision) {
-	if (CheckCollisionRecs(playerCollision, platformCollision))
+	Rectangle previousPlatformCollision)
+{
+	float playerPreviousLeft = previousPlayerCollision.x;
+	float playerPreviousRight = playerPreviousLeft + previousPlayerCollision.width;
+	float playerPreviousTop = previousPlayerCollision.y;
+	float playerPreviousBottom = playerPreviousTop + previousPlayerCollision.height;
+
+	float playerLeft = playerCollision.x;
+	float playerRight = playerLeft + playerCollision.width;
+	float playerTop = playerCollision.y;
+	float playerBottom = playerTop + playerCollision.height;
+
+	float platformPreviousLeft = previousPlatformCollision.x;
+	float platformPreviousRight = platformPreviousLeft + previousPlatformCollision.width;
+	float platformPreviousTop = previousPlatformCollision.y;
+	float platformPreviousBottom = playerPreviousTop + previousPlatformCollision.height;
+
+	float platformLeft = platformCollision.x;
+	float platformRight = platformLeft + platformCollision.width;
+	float platformTop = platformCollision.y;
+	float platformBottom = platformTop + platformCollision.height;
+
+	bool verticalOverlap = playerLeft <= platformRight && playerRight >= platformLeft;
+	bool horizontalOverlap = playerTop <= platformBottom && playerBottom >= platformTop;
+
+	// player's top side collides with platform bottom side.
+	if (playerPreviousBottom <= platformTop &&
+		playerBottom >= platformTop &&
+		verticalOverlap)
 	{
-		float playerPreviousLeft = previousPlayerCollision.x;
-		float playerPreviousRight = playerPreviousLeft + previousPlayerCollision.width;
-		float playerPreviousTop = previousPlayerCollision.y;
-		float playerPreviousBottom = playerPreviousTop + previousPlayerCollision.height;
-
-		float playerLeft = playerCollision.x;
-		float playerRight = playerLeft + playerCollision.width;
-		float playerTop = playerCollision.y;
-		float playerBottom = playerTop + playerCollision.height;
-
-		float platformPreviousLeft = previousPlatformCollision.x;
-		float platformPreviousRight = platformPreviousLeft + previousPlatformCollision.width;
-		float platformPreviousTop = previousPlatformCollision.y;
-		float platformPreviousBottom = playerPreviousTop + previousPlatformCollision.height;
-
-		float platformLeft = platformCollision.x;
-		float platformRight = platformLeft + platformCollision.width;
-		float platformTop = platformCollision.y;
-		float platformBottom = platformTop + platformCollision.height;
-
-		//if(platformPreviousTop <= playerBottom && platformTop >= playerBottom)
-
-		// Land on top of the platform
-		if (playerPreviousBottom <= platformTop && playerBottom >= platformTop)
-		{
-			player.hitVertical(platformTop - playerCollision.height);
-			touchingGround = true;
-			player.getPlayerGun().reload();
-		}
-		// Hit the underside of the platform
-		else if (playerPreviousTop >= platformBottom && playerTop <= platformBottom)
-		{
-			player.hitVertical(platformBottom);
-		}
-		// Hit the left side of the platform
-		else if (playerPreviousRight <= platformLeft && playerRight >= platformLeft)
-		{
-			player.hitWall(platformLeft - playerCollision.width);
-		}
-		// Hit the right side of the platform
-		else if ((playerPreviousLeft >= platformRight && playerLeft <= platformRight) ||
-					(platformPreviousRight <= playerLeft && platformRight >= playerLeft))
-		{
-			player.hitWall(platformRight + 2.0f);
-		}
+		player.hitVertical(playerPreviousTop);
+		touchingGround = true;
+		player.getPlayerGun().reload();
 	}
+	// Player's bottom side collides with platform top side.
+	else if (playerPreviousTop >= platformBottom &&
+		playerTop <= platformBottom &&
+		verticalOverlap)
+	{
+		player.hitVertical(playerPreviousTop);
+	}
+	// Player's right side collides with platform left side.
+	else if (playerPreviousRight <= platformLeft &&
+		playerRight >= platformLeft &&
+		horizontalOverlap)
+	{
+		player.hitWall(playerPreviousLeft);
+	}
+	// Player's left side collides with platform right side.
+	else if (playerPreviousLeft >= platformRight &&
+		playerLeft <= platformRight &&
+		horizontalOverlap)
+	{
+		player.hitWall(playerPreviousLeft);
+	}
+
+
+
+
+
+
+	/*// Land on top of the platform
+	if (playerPreviousBottom <= platformTop && playerBottom >= platformTop)
+	{
+		player.hitVertical(platformTop - playerCollision.height);
+		touchingGround = true;
+		player.getPlayerGun().reload();
+	}
+	// Hit the underside of the platform
+	else if (playerPreviousTop >= platformBottom && playerTop <= platformBottom)
+	{
+		player.hitVertical(platformBottom);
+	}
+	// Hit the left side of the platform
+	else if (playerPreviousRight <= platformLeft && playerRight >= platformLeft)
+	{
+		player.hitWall(platformLeft - playerCollision.width);
+	}*/
 }
