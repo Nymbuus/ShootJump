@@ -7,18 +7,18 @@ Gun::Gun(Vector2 playerCenterPosition, float playerRadius)
 	  playerRadius{playerRadius},
 	  rotation{InitRotation},
 	  deltaX{0.0f},
-	  deltaY{0.0f}
+	  deltaY{0.0f},
+	  ammo{magSize}
 {
 }
 
-void Gun::update(Vector2 playerCenterPosition, float playerRadius, float deltaTime)
+void Gun::update(Vector2 playerCenterPosition, float playerRadius, float deltaTime, Vector2 mouseWorldPos)
 {
 	position = { playerCenterPosition.x + playerRadius - Width, playerCenterPosition.y - (Height / 2) };
 
 	// Update the rotation of the gun.
-	Vector2 mousePos = GetMousePosition();
-	deltaX = mousePos.x - playerCenterPosition.x;
-	deltaY = mousePos.y - playerCenterPosition.y;
+	deltaX = mouseWorldPos.x - playerCenterPosition.x;
+	deltaY = mouseWorldPos.y - playerCenterPosition.y;
 	rotation = atan2f(deltaY, deltaX) * (180.0f / std::numbers::pi_v<float>);
 
 	if (!bullets.empty())
@@ -46,6 +46,8 @@ void Gun::draw(Vector2 playerCenterPosition, float playerRadius)
 
 Vector2 Gun::fireBullet(Vector2 playerCenterPosition)
 {
+	ammo--;
+
 	Vector2 coordinatePercentage = { 0.0f, 0.0f };
 	coordinatePercentage.x = cosf(rotation * (std::numbers::pi_v<float> / 180.0f));
 	coordinatePercentage.y = sinf(rotation * (std::numbers::pi_v<float> / 180.0f));
@@ -74,4 +76,14 @@ void Gun::deleteBullet()
 float Gun::getRotation()
 {
 	return rotation;
+}
+
+int Gun::getAmmo()
+{
+	return ammo;
+}
+
+void Gun::reload()
+{
+	ammo = magSize;
 }

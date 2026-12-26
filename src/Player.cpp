@@ -1,7 +1,7 @@
 #include "Player.h"
 
 Player::Player(int windowWidth, int windowHeight)
-	: centerPosition{windowWidth / 19.2f, windowHeight / 10.8f},
+	: initPos{ windowWidth / 19.2f, windowHeight / 1.08f },
 	  velocity{InitVel},
 	  width{Radius*2},
 	  height{Radius*2},
@@ -12,11 +12,21 @@ Player::Player(int windowWidth, int windowHeight)
 
 void Player::init(std::vector<Platform>& platfromref)
 {
-	platforms = platfromref;
+	centerPosition = initPos;
 }
 
-void Player::update(float deltaTime) {
+void Player::update(float deltaTime, Vector2 mouseWorldPos) {
 	velocity.y += Gravity * deltaTime;
+
+	if (velocity.y > MaxVelocityY)
+	{
+		velocity.y = MaxVelocityY;
+	}
+	else if (velocity.y < -MaxVelocityY)
+	{
+		velocity.y = -MaxVelocityY;
+	}
+
 	centerPosition.y += velocity.y * deltaTime;
 
 	if (velocity.x > MaxVelocityX)
@@ -29,7 +39,7 @@ void Player::update(float deltaTime) {
 	}
 
 	centerPosition.x += velocity.x * deltaTime;
-	gun.update(centerPosition, Radius, deltaTime);
+	gun.update(centerPosition, Radius, deltaTime, mouseWorldPos);
 }
 
 void Player::draw() {
@@ -37,28 +47,33 @@ void Player::draw() {
 	gun.draw(centerPosition, Radius);
 }
 
-void Player::reset() {
-	centerPosition = InitPos;
-	velocity = InitVel;
-}
-
 void Player::jump() {
 	velocity.y = JumpStrength;
 }
 
-void Player::moveRight(float deltaTime) {
-	velocity.x += HorizontalAcceleration * deltaTime;
+void Player::moveRight(float deltaTime, bool touchingGround) {
+	if (touchingGround)
+		velocity.x += GroundXAcceleration * deltaTime;
+	else
+		velocity.x += AirXAcceleration * deltaTime;
 }
 
-void Player::moveLeft(float deltaTime) {
-	velocity.x -= HorizontalAcceleration * deltaTime;
+void Player::moveLeft(float deltaTime, bool touchingGround) {
+	if (touchingGround)
+		velocity.x -= GroundXAcceleration * deltaTime;
+	else
+		velocity.x -= AirXAcceleration * deltaTime;
 }
 
-void Player::deaccelerate(float deltaTime) {
+void Player::deaccelerate(float deltaTime, bool touchingGround) {
 	//Deaccelerates positive velocity.
 	if (velocity.x > 0.0f)
 	{
-		velocity.x -= HorizontalAcceleration * deltaTime;
+		if (touchingGround)
+			velocity.x -= GroundXDeacceleration * deltaTime;
+		else
+			velocity.x -= AirXDeacceleration * deltaTime;
+
 		if (velocity.x < 0.0f)
 		{
 			velocity.x = 0.0f;
@@ -67,7 +82,11 @@ void Player::deaccelerate(float deltaTime) {
 	//Deaccelerates negative velocity.
 	if (velocity.x < 0.0f)
 	{
-		velocity.x += HorizontalAcceleration * deltaTime;
+		if (touchingGround)
+			velocity.x += GroundXDeacceleration * deltaTime;
+		else
+			velocity.x += AirXDeacceleration * deltaTime;
+
 		if (velocity.x > 0.0f)
 		{
 			velocity.x = 0.0f;
@@ -85,12 +104,24 @@ void Player::hitWall(float stayPosX) {
 	velocity.x = 0.0f;
 }
 
-Rectangle Player::getCollisionRect() const{
+Vector2 Player::getCenterPos() const {
+	return centerPosition;
+}
+
+Rectangle Player::getCollisionRec() const{
 	return Rectangle(
 		centerPosition.x - Radius,
 		centerPosition.y - Radius,
 		width,
 		height
+	);
+}
+
+Circle Player::getCollsionCircle() const {
+	// Multiplying Radius with 0.9f to have a more forgiving collision with spikes.
+	return Circle(
+		centerPosition,
+		Radius * 0.85f
 	);
 }
 
@@ -102,13 +133,18 @@ void Player::fireGun()
 	velocity.y = gunRotationCoordinates.y * RecoilStrength;
 }
 
+void Player::respawn()
+{
+	velocity = InitVel;
+	centerPosition = initPos;
+}
+
 Gun& Player::getPlayerGun()
 {
 	return gun;
 }
 
-void Player::checkTouchingFloor()
+void Player::setPosition(Vector2 pos)
 {
-	if (touchingFloor)
-
+	centerPosition = pos;
 }
