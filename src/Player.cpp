@@ -5,8 +5,14 @@ Player::Player(int windowWidth, int windowHeight)
 	  velocity{InitVel},
 	  width{Radius*2},
 	  height{Radius*2},
-	  gun{centerPosition, Radius}
+	  gun{centerPosition, Radius},
+	  touchingFloor{false}
 {
+}
+
+void Player::init(std::vector<Platform>& platfromref)
+{
+	platforms = platfromref;
 }
 
 void Player::update(float deltaTime) {
@@ -99,4 +105,10 @@ void Player::fireGun()
 Gun& Player::getPlayerGun()
 {
 	return gun;
+}
+
+void Player::checkTouchingFloor()
+{
+	if (touchingFloor)
+
 }

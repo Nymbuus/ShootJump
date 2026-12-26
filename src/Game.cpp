@@ -12,6 +12,7 @@ Game::Game()
 	ToggleFullscreen();
 	createWalls();
 	createPlatforms();
+	player.init(platforms);
 	run();
 }
 
